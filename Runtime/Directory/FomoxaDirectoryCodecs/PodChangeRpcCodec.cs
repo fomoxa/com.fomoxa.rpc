@@ -5,8 +5,8 @@
 // model: PodChange
 // codec: rpc
 // fingerprint: sha256:ebfafef99e3ad6ba5f44e18574a8c32211b4eaa78fe92b3cb8b16be29e6f657e
-// fomoxac-version: 0.2.3
-// generated-at: 2026-10-31T08:50:06Z
+// fomoxac-version: 0.2.4
+// generated-at: 2026-12-24T08:59:38Z
 
 namespace FomoxaDirectoryCodecs
 {
@@ -47,7 +47,7 @@ public static class PodChangeRpcCodec
     /// Fields this codec does not carry are left as they were, which is what lets one
     /// model be split across several codecs.
     ///
-    /// A field the stream ended before takes its zero value (RFC-0002 §9.1); a field
+    /// In the outermost model, a field the stream ended before takes its zero value (RFC-0002 §9.1); a field
     /// the stream ended inside is an error. Bytes left over after the last field
     /// belong to a newer writer's model and are ignored.
     /// </remarks>

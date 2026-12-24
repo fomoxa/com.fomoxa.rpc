@@ -5,8 +5,8 @@
 // model: DrainPod
 // codec: rpc
 // fingerprint: sha256:05932376c30f434e1e04daeaf5bf54d107fac9485293ba4d6e6ccc177c089211
-// fomoxac-version: 0.2.3
-// generated-at: 2026-10-31T08:50:06Z
+// fomoxac-version: 0.2.4
+// generated-at: 2026-12-24T08:59:38Z
 
 namespace FomoxaDirectoryCodecs
 {
@@ -41,7 +41,7 @@ public static class DrainPodRpcCodec
     /// Fields this codec does not carry are left as they were, which is what lets one
     /// model be split across several codecs.
     ///
-    /// A field the stream ended before takes its zero value (RFC-0002 §9.1); a field
+    /// In the outermost model, a field the stream ended before takes its zero value (RFC-0002 §9.1); a field
     /// the stream ended inside is an error. Bytes left over after the last field
     /// belong to a newer writer's model and are ignored.
     /// </remarks>

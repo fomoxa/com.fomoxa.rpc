@@ -5,8 +5,8 @@
 // model: FRpcHealthResponse
 // codec: rpc
 // fingerprint: sha256:26b2049d771cfbee1624ff91ac2e23f8e0fcbd76dc9e772db11d278e27d2bb99
-// fomoxac-version: 0.2.3
-// generated-at: 2026-10-31T08:50:06Z
+// fomoxac-version: 0.2.4
+// generated-at: 2026-12-24T08:59:38Z
 
 namespace FomoxaDirectoryCodecs
 {
@@ -41,7 +41,7 @@ public static class FRpcHealthResponseRpcCodec
     /// Fields this codec does not carry are left as they were, which is what lets one
     /// model be split across several codecs.
     ///
-    /// A field the stream ended before takes its zero value (RFC-0002 §9.1); a field
+    /// In the outermost model, a field the stream ended before takes its zero value (RFC-0002 §9.1); a field
     /// the stream ended inside is an error. Bytes left over after the last field
     /// belong to a newer writer's model and are ignored.
     /// </remarks>

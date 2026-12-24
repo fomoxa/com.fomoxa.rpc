@@ -5,8 +5,8 @@
 // model: PodWatch
 // codec: rpc
 // fingerprint: sha256:79368c31f7896abb4941b08d2b983f01ff3973d7bad9fd07e084b4914c3afe8d
-// fomoxac-version: 0.2.3
-// generated-at: 2026-10-31T08:50:06Z
+// fomoxac-version: 0.2.4
+// generated-at: 2026-12-24T08:59:38Z
 
 namespace FomoxaDirectoryCodecs
 {
@@ -35,7 +35,7 @@ public static class PodWatchRpcCodec
     /// Fields this codec does not carry are left as they were, which is what lets one
     /// model be split across several codecs.
     ///
-    /// A field the stream ended before takes its zero value (RFC-0002 §9.1); a field
+    /// In the outermost model, a field the stream ended before takes its zero value (RFC-0002 §9.1); a field
     /// the stream ended inside is an error. Bytes left over after the last field
     /// belong to a newer writer's model and are ignored.
     /// </remarks>

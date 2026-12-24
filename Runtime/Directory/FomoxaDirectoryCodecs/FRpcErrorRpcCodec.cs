@@ -5,8 +5,8 @@
 // model: FRpcError
 // codec: rpc
 // fingerprint: sha256:d52ba5dd04c646124e63d5f67b9ecb74ac50cd4a9c68a248bb80d2c704a7658f
-// fomoxac-version: 0.2.3
-// generated-at: 2026-10-31T08:50:06Z
+// fomoxac-version: 0.2.4
+// generated-at: 2026-12-24T08:59:38Z
 
 namespace FomoxaDirectoryCodecs
 {
@@ -47,7 +47,7 @@ public static class FRpcErrorRpcCodec
     /// Fields this codec does not carry are left as they were, which is what lets one
     /// model be split across several codecs.
     ///
-    /// A field the stream ended before takes its zero value (RFC-0002 §9.1); a field
+    /// In the outermost model, a field the stream ended before takes its zero value (RFC-0002 §9.1); a field
     /// the stream ended inside is an error. Bytes left over after the last field
     /// belong to a newer writer's model and are ignored.
     /// </remarks>

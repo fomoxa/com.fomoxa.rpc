@@ -5,8 +5,8 @@
 // model: PodState
 // codec: rpc
 // fingerprint: sha256:e21f07c8b8982f8872b559a8bd8865e6425a4695ef7b21c267303f0769c29996
-// fomoxac-version: 0.2.3
-// generated-at: 2026-10-31T08:50:06Z
+// fomoxac-version: 0.2.4
+// generated-at: 2026-12-24T08:59:38Z
 
 namespace FomoxaDirectoryCodecs
 {
@@ -67,7 +67,7 @@ public static class PodStateRpcCodec
     /// Fields this codec does not carry are left as they were, which is what lets one
     /// model be split across several codecs.
     ///
-    /// A field the stream ended before takes its zero value (RFC-0002 §9.1); a field
+    /// In the outermost model, a field the stream ended before takes its zero value (RFC-0002 §9.1); a field
     /// the stream ended inside is an error. Bytes left over after the last field
     /// belong to a newer writer's model and are ignored.
     /// </remarks>
@@ -105,8 +105,9 @@ public static class PodStateRpcCodec
             reader.ReadString(ref regionValue);
         }
         value.Region = regionValue;
-        int labelsValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount();
+        int labelsValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount(8);
         var labelsValueList = ArrayField.Reuse(value.Labels, labelsValueCount);
+        int labelsValueOuter = reader.EnterNested();
         for (int i = 0; i < labelsValueCount; i++)
         {
             var element = i < labelsValueList.Count ? labelsValueList[i] : new Fomoxa.Rpc.Directory.DirectoryLabel();
@@ -120,6 +121,7 @@ public static class PodStateRpcCodec
                 labelsValueList.Add(element);
             }
         }
+        reader.LeaveNested(labelsValueOuter);
         ArrayField.Trim(labelsValueList, labelsValueCount);
         value.Labels = labelsValueList;
         value.MaxPlayers = reader.FieldAbsent() ? 0 : reader.ReadU32();

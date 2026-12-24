@@ -5,8 +5,8 @@
 // model: AllocateResponse
 // codec: rpc
 // fingerprint: sha256:9b3362275c24c65ccc5cc9b33eb7ca0e6d437d37b284cb7f1c1016ae1e796cfd
-// fomoxac-version: 0.2.3
-// generated-at: 2026-10-31T11:51:29Z
+// fomoxac-version: 0.2.4
+// generated-at: 2026-12-24T08:59:38Z
 
 namespace FomoxaDirectoryCodecs
 {
@@ -51,7 +51,7 @@ public static class AllocateResponseRpcCodec
     /// Fields this codec does not carry are left as they were, which is what lets one
     /// model be split across several codecs.
     ///
-    /// A field the stream ended before takes its zero value (RFC-0002 §9.1); a field
+    /// In the outermost model, a field the stream ended before takes its zero value (RFC-0002 §9.1); a field
     /// the stream ended inside is an error. Bytes left over after the last field
     /// belong to a newer writer's model and are ignored.
     /// </remarks>
@@ -68,7 +68,7 @@ public static class AllocateResponseRpcCodec
         }
         value.Address = addressValue;
         value.Port = reader.FieldAbsent() ? (ushort)0 : reader.ReadU16();
-        int connectionsValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount();
+        int connectionsValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount(4);
         var connectionsValueList = ArrayField.Reuse(value.Connections, connectionsValueCount);
         for (int i = 0; i < connectionsValueCount; i++)
         {

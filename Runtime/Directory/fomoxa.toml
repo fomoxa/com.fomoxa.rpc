@@ -1,4 +1,4 @@
-fomoxac = "0.2.3"
+fomoxac = "0.2.4"
 src = ["Models", "../Fomoxa.Rpc/SystemModels"]
 out = "FomoxaDirectoryCodecs"
 net_schema = true

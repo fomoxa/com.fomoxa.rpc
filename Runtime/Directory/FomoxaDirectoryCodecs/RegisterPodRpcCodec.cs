@@ -5,8 +5,8 @@
 // model: RegisterPod
 // codec: rpc
 // fingerprint: sha256:08d9acce6be942749f05bca26bf054b6987345e8ccaf392e307aad95b3e89746
-// fomoxac-version: 0.2.3
-// generated-at: 2026-10-31T08:50:06Z
+// fomoxac-version: 0.2.4
+// generated-at: 2026-12-24T08:59:38Z
 
 namespace FomoxaDirectoryCodecs
 {
@@ -65,7 +65,7 @@ public static class RegisterPodRpcCodec
     /// Fields this codec does not carry are left as they were, which is what lets one
     /// model be split across several codecs.
     ///
-    /// A field the stream ended before takes its zero value (RFC-0002 §9.1); a field
+    /// In the outermost model, a field the stream ended before takes its zero value (RFC-0002 §9.1); a field
     /// the stream ended inside is an error. Bytes left over after the last field
     /// belong to a newer writer's model and are ignored.
     /// </remarks>
@@ -113,8 +113,9 @@ public static class RegisterPodRpcCodec
             reader.ReadString(ref regionValue);
         }
         value.Region = regionValue;
-        int labelsValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount();
+        int labelsValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount(8);
         var labelsValueList = ArrayField.Reuse(value.Labels, labelsValueCount);
+        int labelsValueOuter = reader.EnterNested();
         for (int i = 0; i < labelsValueCount; i++)
         {
             var element = i < labelsValueList.Count ? labelsValueList[i] : new Fomoxa.Rpc.Directory.DirectoryLabel();
@@ -128,10 +129,11 @@ public static class RegisterPodRpcCodec
                 labelsValueList.Add(element);
             }
         }
+        reader.LeaveNested(labelsValueOuter);
         ArrayField.Trim(labelsValueList, labelsValueCount);
         value.Labels = labelsValueList;
         value.MaxPlayers = reader.FieldAbsent() ? 0 : reader.ReadU32();
-        int roomsValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount();
+        int roomsValueCount = reader.FieldAbsent() ? 0 : reader.ReadArrayCount(4);
         var roomsValueList = ArrayField.Reuse(value.Rooms, roomsValueCount);
         for (int i = 0; i < roomsValueCount; i++)
         {
