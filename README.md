@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Version | 0.1.19 |
-| Needs | `com.fomoxa.networking` 0.12.2 |
-| Unity | 6000.5 or later |
+| Version | 0.1.20 |
+| Needs | `com.fomoxa.networking` 0.12.3 |
+| Unity | 6000.3 or later |
 | License | Apache-2.0 |
 
 ## Installation
