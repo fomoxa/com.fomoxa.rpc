@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Version | 0.1.22 |
-| Needs | `com.fomoxa.networking` 0.13.0 |
+| Version | 0.1.23 |
+| Needs | `com.fomoxa.networking` 0.14.0 |
 | Unity | 6000.3 or later |
 | License | Apache-2.0 |
 
