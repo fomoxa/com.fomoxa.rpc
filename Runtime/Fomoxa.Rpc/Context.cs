@@ -220,8 +220,12 @@ namespace Fomoxa.Rpc
         public void Push(Command command)
         {
             queue.Enqueue(command);
-            Volatile.Read(ref wake)?.Invoke();
+            Wake();
         }
+
+        public bool CanWake => Volatile.Read(ref wake) != null;
+
+        public void Wake() => Volatile.Read(ref wake)?.Invoke();
 
         public void SetWake(Action wake) => Volatile.Write(ref this.wake, wake);
 

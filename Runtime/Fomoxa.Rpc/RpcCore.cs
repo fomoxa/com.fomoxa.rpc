@@ -219,7 +219,7 @@ namespace Fomoxa.Rpc
             return nearest;
         }
 
-        public bool HasRunnableWork() => inflight.Values.Any(running => running.Task != null);
+        public bool HasRunnableWork() => inflight.Values.Any(running => running.Task != null && (running.Task.IsCompleted || !commands.CanWake));
 
         public void SetWaker(Action wake) => commands.SetWake(wake);
 
@@ -672,6 +672,11 @@ namespace Fomoxa.Rpc
                 case AnswerKind.Await:
                     running.Task = answer.Task;
                     CheckTask(call, running);
+                    running.Task?.ContinueWith(
+                        _ => commands.Wake(),
+                        CancellationToken.None,
+                        TaskContinuationOptions.ExecuteSynchronously,
+                        TaskScheduler.Default);
                     return;
 
                 case AnswerKind.Fail:
