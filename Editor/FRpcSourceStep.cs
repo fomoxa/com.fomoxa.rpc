@@ -41,9 +41,9 @@ namespace Fomoxa.Rpc.Editor
 
         public FomoxaSourceResult Prepare(FomoxaCompilation compilation)
         {
-            if (NetworkRuntime.Version != CoreVersion)
+            if (!NetworkRuntime.IsCompatible(NetworkRuntime.Version, CoreVersion))
             {
-                return FomoxaSourceResult.Failure($"com.fomoxa.rpc needs com.fomoxa.networking {CoreVersion}; the project has {NetworkRuntime.Version}");
+                return FomoxaSourceResult.Failure($"com.fomoxa.rpc needs com.fomoxa.networking {CoreVersion} or a later patch of the same minor version; the project has {NetworkRuntime.Version}");
             }
 
             if (systemModelsSource == null || !Directory.Exists(systemModelsSource))
